@@ -340,3 +340,12 @@ input[type=range]:hover::-webkit-slider-thumb, input[type=range]:active::-webkit
   .shutter img { transform: none; }
 }
 
+/* ---------- consent + cookie ---------- */
+.form .consent { display: flex; align-items: flex-start; gap: 10px; font-size: var(--step-small); color: var(--soft); line-height: 1.45; cursor: pointer; }
+.form .consent input { width: 20px; height: 20px; min-height: 0; margin: 1px 0 0; padding: 0; flex: none; accent-color: var(--accent); }
+.form .consent a { text-decoration: underline; text-underline-offset: 3px; }
+.cookie { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 90; max-width: 560px; margin-left: auto; display: flex; align-items: center; gap: 16px; padding: 16px 18px; background: var(--paper); color: var(--ink); border: 1px solid var(--surface); border-radius: 18px; box-shadow: 0 12px 40px rgba(16, 21, 23, .16); font-size: var(--step-small); line-height: 1.45; }
+.cookie p { max-width: none; }
+.cookie a { text-decoration: underline; text-underline-offset: 3px; }
+.cookie .btn { min-height: 44px; padding: 0 20px; flex: none; width: auto; }
+@media (max-width: 560px) { .cookie { flex-direction: column; align-items: stretch; } .cookie .btn { width: 100%; } }
