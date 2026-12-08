@@ -1,0 +1,38 @@
+{
+  "siteName": "Эксклюзив Строй",
+  "siteUrl": "https://novostroiki26.ru",
+  "lang": "ru",
+  "repo": "murzzsite/eksklyuziv-stroy",
+  "ref": "T3TCYCL4NB",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "Новостройки КМВ и ипотека: разбираем простыми словами",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Эксклюзив Строй",
+    "jobTitle": "",
+    "type": "Organization"
+  },
+  "ctaTitle": "Остались вопросы?",
+  "ctaText": "Оставьте имя и телефон: уточним бюджет и цель и пришлём 3–5 вариантов с расчётом ипотеки.",
+  "ctaButton": "Получить подборку",
+  "ctaUrl": "/#contact",
+  "disclaimer": "Материал носит справочный характер и не является публичной офертой или финансовой консультацией. Условия ипотечных программ и застройщиков меняются, решение по кредиту принимает банк.",
+  "telegramNotify": true,
+  "cadenceDays": 7,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/presentation.html"
+  ],
+  "indexNowKey": "413767f2b4a8e574d4514c4a79927c78",
+  "previewSecret": "bcd290eef9c2a0f6",
+  "theme": {
+    "accent": "var(--accent)",
+    "bg": "var(--bg)",
+    "surface": "var(--surface)",
+    "ink": "var(--ink)",
+    "soft": "var(--soft)",
+    "accent-soft": "color-mix(in srgb, var(--accent) 10%, #ffffff)"
+  }
+}
