@@ -1,25 +1,19 @@
 {
   "site": "https://novostroiki26.ru",
   "updated": "2026-12-17",
-  "awaiting": [
+  "awaiting": [],
+  "scheduled": [
     {
       "slug": "nedvizhimost-kmv-dlya-investitsiy",
-      "path": "articles/nedvizhimost-kmv-dlya-investitsiy.md",
       "title": "Что оценить перед вложением в новостройку КМВ",
-      "description": "Квартира или коммерческое помещение в новостройке КМВ для инвестиций: локация, застройщик, ликвидность, расходы и риски.",
-      "reading_time": "4 мин чтения",
-      "preview_url": "https://novostroiki26.ru/blog/preview/a19dbaddb65d/nedvizhimost-kmv-dlya-investitsiy/"
+      "date": "2026-12-24"
     },
     {
       "slug": "rassrochka-ili-transhevaya-ipoteka-kmv",
-      "path": "articles/rassrochka-ili-transhevaya-ipoteka-kmv.md",
       "title": "Рассрочка и траншевая ипотека: чем они отличаются",
-      "description": "Чем рассрочка от застройщика отличается от траншевой ипотеки, какие вопросы задать и когда какой вариант рассматривать на КМВ.",
-      "reading_time": "4 мин чтения",
-      "preview_url": "https://novostroiki26.ru/blog/preview/725527861d1a/rassrochka-ili-transhevaya-ipoteka-kmv/"
+      "date": "2026-12-31"
     }
   ],
-  "scheduled": [],
   "published": [
     {
       "slug": "semeynaya-ipoteka-na-novostroyku-kmv",
