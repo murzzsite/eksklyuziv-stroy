@@ -1,6 +1,6 @@
 {
   "site": "https://novostroiki26.ru",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "awaiting": [
     {
       "slug": "nedvizhimost-kmv-dlya-investitsiy",
@@ -19,14 +19,14 @@
       "preview_url": "https://novostroiki26.ru/blog/preview/725527861d1a/rassrochka-ili-transhevaya-ipoteka-kmv/"
     }
   ],
-  "scheduled": [
+  "scheduled": [],
+  "published": [
     {
       "slug": "semeynaya-ipoteka-na-novostroyku-kmv",
       "title": "Семейная ипотека на новостройку на КМВ: ставки и подготовка",
+      "url": "https://novostroiki26.ru/blog/semeynaya-ipoteka-na-novostroyku-kmv/",
       "date": "2026-12-17"
-    }
-  ],
-  "published": [
+    },
     {
       "slug": "kak-vybrat-novostroyku-na-kmv",
       "title": "Как выбрать новостройку на КМВ для семьи или инвестиций",
