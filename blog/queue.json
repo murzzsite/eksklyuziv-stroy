@@ -1,7 +1,16 @@
 {
   "site": "https://novostroiki26.ru",
-  "updated": "2026-12-22",
-  "awaiting": [],
+  "updated": "2026-12-23",
+  "awaiting": [
+    {
+      "slug": "kak-sravnit-dve-kvartiry-novostroyki-kmv",
+      "path": "articles/kak-sravnit-dve-kvartiry-novostroyki-kmv.md",
+      "title": "Как сравнить две квартиры в новостройках КМВ",
+      "description": "Когда подходят сразу несколько квартир, сравнивать только цену и площадь неудобно. Соберите одинаковый набор данных по каждому варианту и станет легче выбрать, что смотреть в первую очередь.",
+      "reading_time": "2 мин чтения",
+      "preview_url": "https://novostroiki26.ru/blog/preview/63651ef097db/kak-sravnit-dve-kvartiry-novostroyki-kmv/"
+    }
+  ],
   "scheduled": [
     {
       "slug": "nedvizhimost-kmv-dlya-investitsiy",
