@@ -1,6 +1,6 @@
 {
   "site": "https://novostroiki26.ru",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "awaiting": [
     {
       "slug": "kak-sravnit-dve-kvartiry-novostroyki-kmv",
@@ -13,17 +13,18 @@
   ],
   "scheduled": [
     {
-      "slug": "nedvizhimost-kmv-dlya-investitsiy",
-      "title": "Что оценить перед вложением в новостройку КМВ",
-      "date": "2026-12-24"
-    },
-    {
       "slug": "rassrochka-ili-transhevaya-ipoteka-kmv",
       "title": "Рассрочка и траншевая ипотека: чем они отличаются",
       "date": "2026-12-31"
     }
   ],
   "published": [
+    {
+      "slug": "nedvizhimost-kmv-dlya-investitsiy",
+      "title": "Что оценить перед вложением в новостройку КМВ",
+      "url": "https://novostroiki26.ru/blog/nedvizhimost-kmv-dlya-investitsiy/",
+      "date": "2026-12-24"
+    },
     {
       "slug": "semeynaya-ipoteka-na-novostroyku-kmv",
       "title": "Семейная ипотека на новостройку на КМВ: ставки и подготовка",
