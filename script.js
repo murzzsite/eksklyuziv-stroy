@@ -147,6 +147,9 @@ function withChecklistSource(lead) {
     };
     raf = requestAnimationFrame(step);
   };
+  const exampleWrap = document.querySelector('[data-example-wrap]');
+  const attachExample = document.getElementById('attach-example');
+  const exampleText = document.getElementById('calc-example');
   const calc = () => {
     const rate = parseFloat($('input[name="kids"]:checked').value);
     const P = +price.value, d = +down.value, years = +term.value;
@@ -160,11 +163,19 @@ function withChecklistSource(lead) {
     out.downSum.textContent = rub(P * d / 100);
     out.loan.textContent = rub(L);
     out.over.textContent = rub(pay * n - L);
+    exampleText.textContent = ['Цена ' + rub(P), 'взнос ' + $('#downV').textContent, $('#termV').textContent, out.rate.textContent, 'платёж ' + rub(pay)].join(' · ');
     tween(pay);
   };
   [price, down, term].forEach(el => el.addEventListener('input', calc));
   $$('input[name="kids"]').forEach(el => el.addEventListener('change', calc));
   calc();
+  function offerExample() {
+    exampleWrap.hidden = false;
+  }
+  document.getElementById('calcForm')?.addEventListener('input', offerExample);
+  [price, down, term].forEach(el => el.addEventListener('input', offerExample));
+  $$('input[name="kids"]').forEach(el => el.addEventListener('change', offerExample));
+  document.querySelector('[data-example-link]')?.addEventListener('click', offerExample);
 
   // маска телефона
   $$('input[type="tel"]').forEach(input => input.addEventListener('input', e => {
@@ -185,10 +196,12 @@ function withChecklistSource(lead) {
   form?.addEventListener('submit', async e => {
     e.preventDefault();
     const btn = form.querySelector('button[type="submit"]');
-    const orig = btn.textContent;
+    if (btn.disabled) return;
+    const orig = 'Получить подборку';
     const payload = {};
     new FormData(form).forEach((v, k) => { payload[k] = v; });
     if (payload._gotcha) return;
+    payload.name = (payload.name || '').trim();
     if (!payload.name || (payload.phone || '').replace(/\D/g, '').length < 11) {
       btn.textContent = 'Проверьте имя и телефон';
       setTimeout(() => { btn.textContent = orig; }, 2500);
@@ -200,14 +213,14 @@ function withChecklistSource(lead) {
       return;
     }
     delete payload.consent;
-    const k = $('input[name="kids"]:checked');
-    payload.calc = `${k ? k.value : ''}% · ${$('#priceV').textContent} · взнос ${$('#downV').textContent} · ${$('#termV').textContent} · платёж ${out.pay.textContent} ₽`;
+    if (attachExample.checked && !exampleWrap.hidden) payload.calc = exampleText.textContent;
     btn.disabled = true; btn.textContent = 'Отправляем…';
     try {
       const resp = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       btn.textContent = 'Заявка отправлена. Мы свяжемся с вами';
       form.reset();
+      exampleWrap.hidden = true;
     } catch (err) {
       console.error(err);
       btn.textContent = 'Не вышло. Напишите в Telegram';
