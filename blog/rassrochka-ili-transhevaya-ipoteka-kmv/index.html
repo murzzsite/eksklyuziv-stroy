@@ -24,7 +24,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Рассрочка и траншевая ипотека: чем они отличаются","description":"Чем рассрочка от застройщика отличается от траншевой ипотеки, какие вопросы задать и когда какой вариант рассматривать на КМВ.","inLanguage":"ru","datePublished":"2026-12-31","dateModified":"2026-12-31","mainEntityOfPage":"https://novostroiki26.ru/blog/rassrochka-ili-transhevaya-ipoteka-kmv/","author":{"@type":"Organization","name":"Эксклюзив Строй"},"publisher":{"@type":"Organization","name":"Эксклюзив Строй","url":"https://novostroiki26.ru/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://novostroiki26.ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://novostroiki26.ru/blog/"},{"@type":"ListItem","position":3,"name":"Рассрочка и траншевая ипотека: чем они отличаются","item":"https://novostroiki26.ru/blog/rassrochka-ili-transhevaya-ipoteka-kmv/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Рассрочка это тот же кредит?","acceptedAnswer":{"@type":"Answer","text":"Нет. Рассрочку даёт застройщик по договору, ипотеку выдаёт банк. Условия и последствия просрочки у них разные."}},{"@type":"Question","name":"Какие условия действуют сейчас?","acceptedAnswer":{"@type":"Answer","text":"Акции и ставки застройщики часто меняют. Действующие варианты называют на консультации."}},{"@type":"Question","name":"Можно ли внести материнский капитал?","acceptedAnswer":{"@type":"Answer","text":"Материнский капитал можно внести в первый взнос."}}]}</script>
@@ -142,7 +141,36 @@
   
   <p class="credits">Фотографии, Wikimedia Commons: <a href="https://commons.wikimedia.org/w/index.php?curid=119403801">«Beshtau Mountain IMG 4914»</a>, AlixSaz, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D0%B0_%D0%91%D0%B5%D1%88%D1%82%D0%B0%D1%83_%D1%81_%D0%9B%D0%B8%D1%81%D1%8C%D0%B5%D0%B3%D0%BE_%D0%BD%D0%BE%D1%81%D0%B0.jpg">«Главная вершина Бештау с Лисьего носа»</a>, Ganzikov, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=112033335">«Pyatigorsk. View of Beshtau mountain from Mashuk mountain PA140010 2400»</a>, Alexxx1979, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=63915426">«Pyatigorsk Mashuk Proval»</a>, Riadchikova, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B0%D1%81%D1%81%D0%B2%D0%B5%D1%82_%D0%BF%D0%BE_%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%B5_%D0%BA_%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D0%B5_%D0%91%D0%B5%D1%88%D1%82%D0%B0%D1%83.jpg">«Рассвет по дороге к вершине Бештау»</a>, Ganzikov, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>.</p>
 </footer>
-<script src="/script.js" defer></script>
+<script>
+(() => {
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+  const bar = document.getElementById('top');
+  const menu = document.getElementById('nav');
+  const toggle = document.getElementById('burger');
+  if (!bar || !menu || !toggle) return;
+  toggle.setAttribute('aria-controls', menu.id);
+  const reflectScroll = () => bar.classList.toggle('scrolled', window.scrollY > 24 || menu.classList.contains('is-open'));
+  function setOpen(open) {
+    menu.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    bar.classList.toggle('menu-open', open);
+    toggle.textContent = open ? 'Закрыть' : 'Меню';
+    reflectScroll();
+  }
+  toggle.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  window.addEventListener('scroll', reflectScroll, {passive:true});
+  window.addEventListener('pageshow', () => setOpen(false));
+  reflectScroll();
+})();
+</script>
 <!-- Yandex.Metrika counter --><script src="/analytics-consent.js" defer data-metrika data-hit></script><!-- /Yandex.Metrika counter -->
 
 </body>
