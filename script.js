@@ -193,8 +193,25 @@ function withChecklistSource(lead) {
 
   // заявка → Worker → Telegram
   const form = $('#leadForm');
+  let sendingLead = false;
+  async function submitLead(options) {
+    const request = new AbortController();
+    const deadline = setTimeout(() => request.abort(), 15000);
+    sendingLead = true;
+    try {
+      const response = await fetch(LEAD_ENDPOINT, { ...options, signal: request.signal });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const receipt = await response.json();
+      if (!receipt || receipt.ok !== true) throw new Error('No delivery confirmation');
+    } finally {
+      clearTimeout(deadline);
+      sendingLead = false;
+    }
+  }
+
   form?.addEventListener('submit', async e => {
     e.preventDefault();
+    if (sendingLead) return;
     const btn = form.querySelector('button[type="submit"]');
     if (btn.disabled) return;
     const orig = 'Получить подборку';
@@ -216,14 +233,13 @@ function withChecklistSource(lead) {
     if (attachExample.checked && !exampleWrap.hidden) payload.calc = exampleText.textContent;
     btn.disabled = true; btn.textContent = 'Отправляем…';
     try {
-      const resp = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      await submitLead({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
       btn.textContent = 'Заявка отправлена. Мы свяжемся с вами';
       form.reset();
       exampleWrap.hidden = true;
     } catch (err) {
       console.error(err);
-      btn.textContent = 'Не вышло. Напишите в Telegram';
+      btn.textContent = 'Нет подтверждения. Напишите в Telegram';
     } finally {
       setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 4000);
     }
